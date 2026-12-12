@@ -32,11 +32,12 @@ const card=p=>'<li class="dish-card" data-zoom="'+src(p.foto)+'"><div class="ph"
 const list=items.slice(0,14);
 $('#trackDish').innerHTML=list.map(card).join('')+list.map(card).join('');
 
-// carta: resumen de 4 platos + botón a la carta completa
+// carta con foto, descripción y precio
 const menu=D.menu||[];
-const mcard=p=>'<article class="mcard"><div class="ph" data-zoom="'+src(p.foto)+'"><img loading="lazy" decoding="async" alt="'+esc(p.nombre)+'" src="'+src(p.foto)+'"></div><div class="mb"><div class="mh"><h3>'+esc(p.nombre)+'</h3><span class="pr">'+esc(p.precio)+' €</span></div><small>'+esc(p.jap)+'</small><p>'+esc(p.desc)+'</p></div></article>';
-const pick=[menu[0],menu[2],menu[3],menu[1]].filter(Boolean).map(c=>c.platos[0]);
-$('#carta').innerHTML='<div class="kick"><b>品</b>La carta</div><h2>Un vistazo a la carta</h2><p class="t">Cuatro piezas para empezar. La carta completa tiene nigiri, rolls, calientes, postres y sake.</p><div class="menu-grid four">'+pick.map(mcard).join('')+'</div><a class="btn btn-big" href="carta.html">Ver la carta completa</a>';
+const mcard=p=>'<article class="mcard"><div class="ph" data-zoom="'+src(p.foto)+'"><img loading="lazy" decoding="async" alt="'+esc(p.nombre)+'" src="'+src(p.foto)+'"></div><div class="mb"><div class="mh"><h3>'+esc(p.nombre)+'</h3><span class="pr">'+esc(p.precio)+' €</span></div><small>'+esc(p.jap)+'</small><p>'+esc(p.desc)+'</p>'+(p.etiquetas||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></article>';
+$('#carta').innerHTML='<div class="kick"><b>品</b>La carta</div><h2>Elige tu pieza</h2><div class="tabs" role="tablist">'+menu.map((c,i)=>'<button class="tab" role="tab" aria-selected="'+(i==0)+'" data-i="'+i+'"><small>'+esc(c.kanji)+'</small>'+esc(c.categoria)+'</button>').join('')+'</div>'
++menu.map((c,i)=>'<div class="cat'+(i==0?' on':'')+'" data-i="'+i+'"><p class="t">'+esc(c.descripcion)+'</p><div class="menu-grid">'+(c.platos||[]).map(mcard).join('')+'</div><a class="btn btn-big" href="carta.html">Ver carta completa</a></div>').join('');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.cat').forEach(c=>c.classList.toggle('on',c.dataset.i===b.dataset.i))});
 
 // bodega de sake
 const sk=D.sake||{};

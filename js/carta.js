@@ -4,7 +4,6 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const src=id=>PH[id]?'img/s/'+PH[id]:'';
 const menu=D.menu||[];
 const card=p=>'<article class="mcard"><div class="ph" data-zoom="'+src(p.foto)+'"><img loading="lazy" decoding="async" alt="'+esc(p.nombre)+'" src="'+src(p.foto)+'"></div><div class="mb"><div class="mh"><h3>'+esc(p.nombre)+'</h3><span class="pr">'+esc(p.precio)+' €</span></div><small>'+esc(p.jap)+'</small><p>'+esc(p.desc)+'</p></div></article>';
-$('#cpNav').innerHTML=menu.map((c,i)=>'<a href="#c'+i+'"><small>'+esc(c.kanji)+'</small>'+esc(c.categoria)+'</a>').join('');
 $('#cpBody').innerHTML=menu.map((c,i)=>'<section class="sec cp-cat" id="c'+i+'"><div class="kick"><b>'+esc(c.kanji)+'</b>'+esc(c.categoria)+'</div><p class="t">'+esc(c.descripcion)+'</p><div class="menu-grid">'+(c.platos||[]).map(card).join('')+'</div></section>').join('');
 const root=document.documentElement;
 const tb=document.querySelectorAll('.theme button');
