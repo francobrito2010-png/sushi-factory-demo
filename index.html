@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sushi Factory · Sushi artesanal en Lisboa</title>
+<meta name="description" content="Sushi Factory: sushi artesanal y pedidos para llevar en Lisboa. Demo privada.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Franco Brito">
+<meta name="theme-color" content="#0a1226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span class="lines"><i></i><i></i></span><span class="lbl">Menú</span></button>
+  <a class="brand" href="#inicio" aria-label="Sushi Factory"><img src="img/logo.svg" alt="Sushi Factory 寿司工場" width="150" height="79"></a>
+  <div class="top-r">
+    <div class="theme" role="group" aria-label="Color de fondo"><button data-t="blue" aria-label="Fondo azul" aria-pressed="true"></button><button data-t="red" aria-label="Fondo rojo" aria-pressed="false"></button></div>
+    <a class="btn btn-sm" href="#reservas" id="navCta">Reservar</a>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú" aria-hidden="true">
+  <button class="x" id="menuX" aria-label="Cerrar menú">×</button>
+  <nav id="menuNav"></nav>
+  <div class="drawer-foot"><span class="hanko">寿</span><span>Lisboa · 寿司工場</span></div>
+</aside>
+
+<section class="vhero" id="inicio">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="video/hero.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="vshade"></div>
+  <div class="vtext">
+    <p class="eyebrow" id="hEye"></p>
+    <h1 id="hTitulo"></h1>
+    <p class="lead" id="hSub"></p>
+    <div class="hero-cta">
+      <a class="btn" href="#reservas" id="cta1">Reservar mesa</a>
+      <a class="btn ghost" href="#destacados" id="cta2">Ver lo más pedido</a>
+    </div>
+  </div>
+  <a class="cue" href="#destacados" aria-label="Seguir bajando"><i></i></a>
+</section>
+
+<div class="layout">
+  <aside class="art" id="art" aria-hidden="true"></aside>
+  <main>
+    <section class="sec wide" id="destacados">
+      <div class="sec-h"><div class="kick"><b>特</b>Las estrellas de la casa</div><h2>Lo que más se pide</h2></div>
+      <div class="marquee"><ul class="track" id="trackDish"></ul></div>
+    </section>
+
+    <section class="sec" id="carta"></section>
+
+    <div class="window" aria-hidden="true"><span>松</span></div>
+
+    <section class="sec" id="sake"></section>
+
+    <section class="sec wide" id="opiniones">
+      <div class="sec-h"><div class="kick"><b>声</b>Opiniones</div><h2>Lo que dicen en la mesa</h2></div>
+      <div class="marquee"><ul class="track rev-track" id="trackRev"></ul></div>
+      <p class="nota">Opiniones de ejemplo</p>
+    </section>
+
+    <section class="sec" id="reservas"></section>
+
+    <div class="window end" aria-hidden="true"><span>橋</span></div>
+
+    <footer class="foot">
+      <img src="img/logo.svg" alt="Sushi Factory" width="170" height="90">
+      <p id="fDir"></p>
+      <p class="mini">Demo de diseño · Franco Brito</p>
+    </footer>
+  </main>
+</div>
+
+<a class="seal" href="#top">✦ Demo · Franco Brito</a>
+<div class="lightbox" id="lb" hidden><img alt=""><button aria-label="Cerrar">×</button></div>
+<script src="data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
