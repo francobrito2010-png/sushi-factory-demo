@@ -14,7 +14,7 @@ $('#cta1').textContent=h.cta1||'Reservar mesa';
 $('#navCta').textContent=h.cta1||'Reservar';
 
 // menú lateral
-const nav=[['inicio','Inicio','始'],['destacados','Lo más pedido','特'],['carta','La carta','品'],['sake','Sake','酒'],['opiniones','Opiniones','声'],['reservas','Reservas','席']];
+const nav=[['inicio','Inicio','始'],['destacados','Lo más pedido','特'],['carta','La carta','品'],['sake','Sake','酒'],['chef','El chef','匠'],['opiniones','Opiniones','声'],['reservas','Reservas','席'],['contacto','Contacto','連']];
 $('#menuNav').innerHTML=nav.map(n=>'<a href="#'+n[0]+'"><small>'+n[2]+'</small>'+n[1]+'</a>').join('');
 const dr=$('#drawer'),sc=$('#scrim'),mb=$('#menuBtn');
 const setMenu=o=>{dr.classList.toggle('open',o);sc.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o)};
@@ -43,6 +43,13 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 const sk=D.sake||{};
 $('#sake').innerHTML='<div class="kick"><b>'+esc(sk.kanji)+'</b>'+esc(sk.kicker)+'</div><h2>'+esc(sk.titulo)+'</h2><p class="t">'+esc(sk.texto)+'</p><div class="sake-grid">'+(sk.fotos||[]).map((f,i)=>'<figure class="sk sk'+(i+1)+'"><div class="ph" data-zoom="'+src(f.foto)+'"><img loading="lazy" decoding="async" alt="'+esc(f.pie)+'" src="'+src(f.foto)+'"></div><figcaption>'+esc(f.pie)+'</figcaption></figure>').join('')+'</div>';
 
+// el chef
+const ch=D.chef||{};
+$('#chef').innerHTML='<div class="chef-grid"><div class="ph chef-ph" data-zoom="'+src('chef')+'"><img loading="lazy" decoding="async" alt="'+esc(ch.firma)+'" src="'+src('chef')+'"></div><div class="chef-tx"><div class="kick"><b>匠</b>'+esc(ch.kicker)+'</div><h2>'+esc(ch.titulo)+'</h2><p class="t">'+esc(ch.texto)+'</p><p class="firma">— '+esc(ch.firma)+'</p></div></div>';
+
+// contacto: mapa, WhatsApp y datos de la demo
+$('#contacto').innerHTML='<div class="kick"><b>連</b>Dónde estamos</div><h2>Ven a vernos</h2><div class="map"><iframe title="Mapa de Lisboa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Lisboa,+Portugal&output=embed"></iframe></div><p class="t">Dirección exacta por confirmar · Lisboa</p><div class="ct-btns"><a class="btn btn-big wa" href="https://wa.me/351911185716?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Sushi%20Factory" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-big ghost" href="tel:+351911185716">Llamar · 911 185 716</a><a class="btn btn-big ghost" href="https://www.instagram.com/franco_abp/" target="_blank" rel="noopener">Instagram · @franco_abp</a></div><p class="demo-by">Demo creada por <b>Franco Brito</b> · 911 185 716 · @franco_abp</p>';
+
 // carrusel de opiniones (corre hacia la derecha)
 const rv=D.opiniones||[];
 const rcard=r=>'<li class="rev-card"><div class="stars">'+'★'.repeat(r.estrellas||5)+'</div><p>“'+esc(r.texto)+'”</p><cite>'+esc(r.nombre)+'</cite></li>';
@@ -55,7 +62,7 @@ $('#reservas').innerHTML='<div class="kick"><b>席</b>Reservas y pedidos</div><d
 +'<div class="info"><span>🕑 '+esc(r.horario)+'</span><span>📍 '+esc(r.direccion)+'</span></div></div>';
 $('#rf').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target);
   const t='Hola, quiero reservar en Sushi Factory: '+v.get('p')+' personas el '+v.get('d')+' a las '+v.get('h')+'. A nombre de '+v.get('n')+'.';
-  window.open('https://wa.me/351000000000?text='+encodeURIComponent(t),'_blank','noopener')};
+  window.open('https://wa.me/351911185716?text='+encodeURIComponent(t),'_blank','noopener')};
 $('#fDir').textContent=r.direccion||'';
 
 // color azul / rojo
