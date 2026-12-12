@@ -459,3 +459,7 @@ html[data-theme=red] .vshade{background:linear-gradient(rgb(var(--bg0rgb)/.75),r
   .chef-card figcaption::after{content:"— El chef de la casa";font:italic 500 15px var(--serif);color:var(--gold2)}
 }
 @media(min-width:1500px){.sec:not(.wide){max-width:1040px}.foot,.cp-nav{max-width:1040px}.chef-card{width:min(800px,92%);grid-template-columns:290px 1fr}.chef-card b{font-size:30px}}
+
+/* en el teléfono la portada enseña solo 4 platos por categoría (escritorio: 6) */
+@media(max-width:900px){#carta .cat .mcard:nth-child(n+5){display:none}}
+#carta .cat .mcard:nth-child(n+7){display:none}
