@@ -1,2 +1,5 @@
 servir*
 *.log
+
+# Local Netlify folder
+.netlify
