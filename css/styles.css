@@ -463,3 +463,18 @@ html[data-theme=red] .vshade{background:linear-gradient(rgb(var(--bg0rgb)/.75),r
 /* en el teléfono la portada enseña solo 4 platos por categoría (escritorio: 6) */
 @media(max-width:900px){#carta .cat .mcard:nth-child(n+5){display:none}}
 #carta .cat .mcard:nth-child(n+7){display:none}
+
+/* ===== tipografía Toragon (pincel japonés) en los títulos grandes ===== */
+@font-face{font-family:Toragon;src:url(../fonts/toragon.ttf) format("truetype");font-display:swap}
+:root{--brush:Toragon,"Shippori Mincho",serif}
+.vtext h1,.sec h2,.cp-head h1,.sec-h h2,.chef-card b{font-family:var(--brush);font-weight:400;letter-spacing:.01em}
+.sec h2,.sec-h h2{font-size:clamp(36px,4vw,56px);line-height:1.1}
+.vtext h1{font-size:clamp(46px,6vw,88px);line-height:1.05}
+.cp-head h1{font-size:clamp(44px,5vw,70px)}
+.dish-card h3,.mh h3{font-family:var(--brush);font-weight:400;letter-spacing:.01em}
+.dish-card h3{font-size:22px}
+.mh h3{font-size:20px}
+@media(max-width:900px){.sec h2,.sec-h h2{font-size:36px}.vtext h1{font-size:46px}.cp-head h1{font-size:44px}.mh h3{font-size:17px}}
+.dish-card h3{font-size:25px}
+.mh h3{font-size:23px}
+@media(max-width:900px){.dish-card h3{font-size:22px}.mh h3{font-size:19px}}
