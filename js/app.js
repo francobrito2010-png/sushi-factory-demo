@@ -43,9 +43,9 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 const sk=D.sake||{};
 $('#sake').innerHTML='<div class="kick"><b>'+esc(sk.kanji)+'</b>'+esc(sk.kicker)+'</div><h2>'+esc(sk.titulo)+'</h2><p class="t">'+esc(sk.texto)+'</p><div class="sake-grid">'+(sk.fotos||[]).map((f,i)=>'<figure class="sk sk'+(i+1)+'"><div class="ph" data-zoom="'+src(f.foto)+'"><img loading="lazy" decoding="async" alt="'+esc(f.pie)+'" src="'+src(f.foto)+'"></div><figcaption>'+esc(f.pie)+'</figcaption></figure>').join('')+'</div>';
 
-// el chef
+// el chef: foto y reseña sobre el fondo, en el hueco junto al pino
 const ch=D.chef||{};
-$('#chef').innerHTML='<div class="chef-grid"><div class="ph chef-ph" data-zoom="'+src('chef')+'"><img loading="lazy" decoding="async" alt="'+esc(ch.firma)+'" src="'+src('chef')+'"></div><div class="chef-tx"><div class="kick"><b>匠</b>'+esc(ch.kicker)+'</div><h2>'+esc(ch.titulo)+'</h2><p class="t">'+esc(ch.texto)+'</p><p class="firma">— '+esc(ch.firma)+'</p></div></div>';
+$('#chef').insertAdjacentHTML('beforeend','<figure class="chef-card"><div class="ph chef-ph" data-zoom="'+src('chef')+'"><img loading="lazy" decoding="async" alt="'+esc(ch.firma)+'" src="'+src('chef')+'"></div><figcaption><span class="ck">'+esc(ch.kicker)+'</span><b>'+esc(ch.titulo)+'</b><em>'+esc(ch.resena)+'</em></figcaption></figure>');
 
 // contacto: mapa, WhatsApp y datos de la demo
 $('#contacto').innerHTML='<div class="kick"><b>連</b>Dónde estamos</div><h2>Ven a vernos</h2><div class="map"><iframe title="Mapa de Lisboa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Lisboa,+Portugal&output=embed"></iframe></div><p class="t">Dirección exacta por confirmar · Lisboa</p><div class="ct-btns"><a class="btn btn-big wa" href="https://wa.me/351911185716?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Sushi%20Factory" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-big ghost" href="tel:+351911185716">Llamar · 911 185 716</a><a class="btn btn-big ghost" href="https://www.instagram.com/franco_abp/" target="_blank" rel="noopener">Instagram · @franco_abp</a></div><p class="demo-by">Demo creada por <b>Franco Brito</b> · 911 185 716 · @franco_abp</p>';

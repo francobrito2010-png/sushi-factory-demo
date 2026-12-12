@@ -430,3 +430,15 @@ html[data-theme=red] .vshade{background:linear-gradient(rgb(var(--bg0rgb)/.75),r
 .demo-by b{color:var(--gold2)}
 .foot .mini a{color:var(--gold2)}
 @media(max-width:900px){.chef-grid{grid-template-columns:1fr;text-align:center}.chef-ph{max-height:380px;aspect-ratio:1/1}.chef-tx .kick{justify-content:center}.map{aspect-ratio:4/3}.ct-btns .btn-big{width:100%}}
+
+/* ===== chef en el hueco del fondo ===== */
+.chef-win{position:relative;display:flex;align-items:center;justify-content:flex-end;height:auto;min-height:62vh;padding:40px 0}
+.chef-win>span{position:absolute;left:0;bottom:18px;opacity:.2}
+.chef-card{margin:0;width:min(44%,320px);text-align:center}
+.chef-card .chef-ph{aspect-ratio:4/5;max-height:none;border-radius:3px;box-shadow:0 14px 40px #0009}
+.chef-card figcaption{margin-top:12px;padding:12px 12px 14px;background:rgb(var(--bgrgb)/.78);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;gap:5px}
+.chef-card .ck{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.chef-card b{font:700 16px/1.25 var(--serif);color:var(--ink)}
+.chef-card em{font:italic 400 13px/1.4 var(--serif);color:var(--mute)}
+@media(min-width:901px){.chef-win{padding-right:6vw}.chef-card{width:300px}}
+@media(max-width:900px){.chef-win{min-height:60vh;padding:30px 4px}.chef-card{width:46%}}
