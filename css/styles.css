@@ -414,7 +414,7 @@ html[data-theme=red] .vshade{background:linear-gradient(rgb(var(--bg0rgb)/.75),r
 /* ===== chef, mapa y contacto ===== */
 .chef-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;text-align:left}
 .chef-ph{aspect-ratio:4/5;max-height:560px}
-.chef-ph img{object-position:center 20%}
+.chef-ph img{object-position:68% 30%}
 .chef-tx .kick{justify-content:flex-start}
 .chef-tx .kick::before{display:none}
 .chef-tx h2{margin-bottom:16px}
