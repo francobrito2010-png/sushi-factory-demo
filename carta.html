@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La carta · Sushi Factory</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Franco Brito">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body class="carta-page">
+<header class="top solid" id="top">
+  <a class="menu-btn back" href="index.html#carta"><span class="lbl">← Volver</span></a>
+  <a class="brand" href="index.html" aria-label="Sushi Factory"><img src="img/logo.svg" alt="Sushi Factory 寿司工場" width="150" height="79"></a>
+  <div class="top-r">
+    <div class="theme" role="group" aria-label="Color de fondo"><button data-t="blue" aria-label="Fondo azul" aria-pressed="true"></button><button data-t="red" aria-label="Fondo rojo" aria-pressed="false"></button></div>
+    <a class="btn btn-sm" href="index.html#reservas" id="navCta">Reservar</a>
+  </div>
+</header>
+<div class="layout"><aside class="art" id="art" aria-hidden="true"></aside>
+<main>
+  <section class="sec cp-head"><div class="kick"><b>品</b>Sushi Factory</div><h1>La carta completa</h1><p class="t">Toca una categoría para ir directo a ella, o sigue bajando.</p></section>
+  <nav class="cp-nav" id="cpNav" aria-label="Categorías"></nav>
+  <div id="cpBody"></div>
+  <p class="nota cp-nota">Precios y descripciones de ejemplo · Demo de diseño · Franco Brito</p>
+</main></div>
+<div class="lightbox" id="lb" hidden><img alt=""></div>
+<script src="data.js?v=4"></script>
+<script src="js/carta.js?v=4"></script>
+</body>
+</html>
