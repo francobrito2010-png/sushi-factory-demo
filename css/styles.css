@@ -382,3 +382,16 @@ html[data-theme=red] .vshade{background:linear-gradient(rgb(var(--bg0rgb)/.75),r
   .dish-card{width:56vw}
   .rev-card{width:76vw}
 }
+
+/* ===== escritorio: el arte es el fondo de TODA la página (igual que en móvil) ===== */
+@media(min-width:901px){
+  .layout{display:block}
+  .art{position:fixed;inset:0;height:auto;z-index:0;-webkit-mask-image:none;mask-image:none;background-size:cover}
+  .art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgb(var(--bgrgb)/.35),transparent 70%),linear-gradient(rgb(var(--bgrgb)/.3),rgb(var(--bgrgb)/0) 30%,rgb(var(--bgrgb)/.2))}
+  main{position:relative;z-index:1;background:none;padding:0 clamp(20px,5vw,80px)}
+  .sec{background:rgb(var(--bgrgb)/.8);backdrop-filter:blur(5px);border:1px solid var(--line);border-radius:4px;padding:56px clamp(28px,4vw,60px) 44px;margin-top:22px;margin-bottom:22px}
+  .sec.wide{background:rgb(var(--bgrgb)/.78);border-left:0;border-right:0;border-radius:0;padding-left:0;padding-right:0}
+  .foot{background:rgb(var(--bgrgb)/.8);border:1px solid var(--line);border-radius:4px;max-width:1040px;margin:22px auto}
+  .window{height:70vh}
+  .window span{place-self:end center;opacity:.22}
+}
